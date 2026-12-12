@@ -43,6 +43,7 @@
     }
   },
   "scripts": {
+    "ai:publish": "./ai/publish.sh",
     "psalm": "vendor/bin/psalm",
     "psalm-i": "vendor/bin/psalm --ignore-baseline",
     "psalm-u": "psalm --no-cache --update-baseline",

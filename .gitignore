@@ -9,6 +9,10 @@ vendor/
 .php-cs-fixer.cache
 .psalm-cache
 
+# Generated AI guidance
+/.agents/
+/.claude/
+
 laravel/
 
 *.p8

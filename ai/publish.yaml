@@ -1,0 +1,12 @@
+ignore:
+  - adapters/
+  - publish.sh
+  - publish.yaml
+  - skills/.idea/
+mappings:
+  .:
+    - .claude/
+    - .agents/
+  instructions.md:
+    - CLAUDE.md
+    - AGENTS.md
