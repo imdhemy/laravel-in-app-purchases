@@ -6,11 +6,11 @@ namespace Imdhemy\Purchases\GooglePlay\Purchase;
 
 use Illuminate\Container\Attributes\Config;
 use Imdhemy\GooglePlay\Domain\Purchase\Entity\SubscriptionPurchase;
+use Imdhemy\GooglePlay\Domain\Purchase\Subscription\RevocationContext;
 use Imdhemy\GooglePlay\Domain\Purchase\SubscriptionService;
 use Imdhemy\GooglePlay\Infrastructure\Http\ClientFactory;
 use Imdhemy\GooglePlay\Infrastructure\Transformer\Normalizer;
 use Imdhemy\GooglePlay\Infrastructure\Transformer\Serializer;
-use LogicException;
 use Psr\Http\Client\ClientInterface;
 
 /**
@@ -51,22 +51,32 @@ final class Subscription
         return $this;
     }
 
+    /**
+     * Retrieves the subscription purchase.
+     */
     public function get(): SubscriptionPurchase
     {
-        if (null === $this->token || '' === $this->token) {
-            throw new LogicException('A purchase token is required.');
-        }
+        $target = SubscriptionTarget::from($this->packageName, $this->token);
 
-        if (null === $this->packageName || '' === $this->packageName) {
-            throw new LogicException('An application package name is required.');
-        }
+        return $this->service()->get($target->packageName, $target->token);
+    }
 
-        $service = new SubscriptionService(
+    /**
+     * Revokes the subscription purchase and refunds it as described by the revocation context.
+     */
+    public function revoke(RevocationContext $revocationContext): void
+    {
+        $target = SubscriptionTarget::from($this->packageName, $this->token);
+
+        $this->service()->revoke($target->packageName, $target->token, $revocationContext);
+    }
+
+    private function service(): SubscriptionService
+    {
+        return new SubscriptionService(
             $this->client ?? ClientFactory::create(),
             Normalizer::create(),
             Serializer::create(),
         );
-
-        return $service->get($this->packageName, $this->token);
     }
 }
