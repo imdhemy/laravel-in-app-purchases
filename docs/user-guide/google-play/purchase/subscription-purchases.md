@@ -1,6 +1,9 @@
 # Subscription purchases
 
-The Google Play `Subscription` facade provides access to customer subscription purchases using your application's configuration. It currently supports retrieving a purchase through `purchases.subscriptionsv2.get` and revoking one through `purchases.subscriptionsv2.revoke`.
+The Google Play `Subscription` facade provides access to customer subscription purchases using your application's configuration. It supports:
+
+- Retrieving a purchase through `purchases.subscriptionsv2.get`.
+- Revoking a purchase through `purchases.subscriptionsv2.revoke`.
 
 ## Configuring your application
 
