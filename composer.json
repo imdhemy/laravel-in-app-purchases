@@ -23,7 +23,7 @@
     "firebase/php-jwt": "^7.0",
     "imdhemy/appstore-iap": "^1.9",
     "imdhemy/google-play-billing": "^1.14",
-    "laravel/framework": "^13.39"
+    "laravel/framework": "^13.46"
   },
   "require-dev": {
     "friendsofphp/php-cs-fixer": "^3.95",
@@ -44,6 +44,7 @@
     }
   },
   "scripts": {
+    "ai:publish": "./ai/publish.sh",
     "psalm": "vendor/bin/psalm",
     "psalm-i": "vendor/bin/psalm --ignore-baseline",
     "psalm-u": "psalm --no-cache --update-baseline",

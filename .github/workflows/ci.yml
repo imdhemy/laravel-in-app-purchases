@@ -14,6 +14,11 @@ jobs:
       - name: "Checkout"
         uses: actions/checkout@v7
 
+      - name: "AI guidance"
+        run: |
+          cmp -s ai/instructions.md AGENTS.md
+          cmp -s ai/instructions.md CLAUDE.md
+
       - name: "Setup PHP"
         uses: shivammathur/setup-php@v2
         with:
