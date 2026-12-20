@@ -22,19 +22,19 @@ flowchart LR
 
 Most package code lives under the `Imdhemy\Purchases` namespace in `src/`.
 
-| Location                                             | Responsibility                                                                                                                                                         |
-|------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `ServiceProviders`                                   | Laravel integration. `LiapServiceProvider` registers bindings, configuration, routes, and commands; `EventServiceProvider` registers configured application listeners. |
-| `Facades`, root `Product` and `Subscription` classes | Purchase API entry points. Facades resolve the root classes, which configure and delegate operations to the store libraries.                                           |
-| `Http/Controllers`, `routes`                         | Notification HTTP entry point. `ServerNotificationController` delegates to a handler selected by `HandlerFactory`.                                                     |
-| `Handlers`                                           | Provider selection, request authorization and validation, payload processing, and event dispatch. `JwsService` adapts App Store JWS parsing and verification.          |
-| `ServerNotifications`, `Subscriptions`               | Adapters around provider-specific notification and subscription data for the package contracts.                                                                        |
-| `Events`                                             | Lifecycle events, event factories, and `FallbackEvent` for notification types without a matching event class.                                                          |
-| `Domain/Event`, `Domain/Model`                       | Notification-received events and their provider-specific payload objects, alongside the lifecycle event API.                                                           |
-| `Contracts`                                          | Shared interfaces for notifications, subscriptions, purchase events, event creation, and URL generation.                                                               |
-| `Console`, `Services`                                | Integration utilities, including notification URL generation, configuration publishing, and requesting App Store test notifications.                                   |
-| `config/liap.php`                                    | Defaults for routing, provider settings, and application event listeners.                                                                                              |
-| `tests/Feature`                                      | Notification handling examples for Google Play and both App Store notification formats. Other test directories cover individual components.                            |
+| Location                                                   | Responsibility                                                                                                                                                             |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ServiceProviders`                                       | Laravel integration. `LiapServiceProvider` registers bindings, configuration, routes, and commands; `EventServiceProvider` registers configured application listeners. |
+| `Facades`, root `Product` and `Subscription` classes | Purchase API entry points. Facades resolve the root classes, which configure and delegate operations to the store libraries.                                               |
+| `Http/Controllers`, `routes`                           | Notification HTTP entry point. `ServerNotificationController` delegates to a handler selected by `HandlerFactory`.                                                     |
+| `Handlers`                                               | Provider selection, request authorization and validation, payload processing, and event dispatch. `JwsService` adapts App Store JWS parsing and verification.            |
+| `ServerNotifications`, `Subscriptions`                 | Adapters around provider-specific notification and subscription data for the package contracts.                                                                            |
+| `Events`                                                 | Lifecycle events, event factories, and `FallbackEvent` for notification types without a matching event class.                                                            |
+| `Domain/Event`, `Domain/Model`                         | Notification-received events and their provider-specific payload objects, alongside the lifecycle event API.                                                               |
+| `Contracts`                                              | Shared interfaces for notifications, subscriptions, purchase events, event creation, and URL generation.                                                                   |
+| `Console`, `Services`                                  | Integration utilities, including notification URL generation, configuration publishing, and requesting App Store test notifications.                                       |
+| `config/liap.php`                                        | Defaults for routing, provider settings, and application event listeners.                                                                                                  |
+| `tests/Feature`                                          | Notification handling examples for Google Play and both App Store notification formats. Other test directories cover individual components.                                |
 
 ## Main flows
 
@@ -88,7 +88,8 @@ need compatibility review; their presence alone does not define a supported exte
   event creation, and JWS processing.
 - **Configuration:** the provider merges package defaults with application configuration. Routing options control
   the route prefix, middleware, and optional Laravel URL signature checks. `EventServiceProvider` reads
-  `liap.eventListeners` to register listeners.
+  `liap.eventListeners` to register listeners. This path is deprecated: applications should register
+  listeners with Laravel's native mechanisms, and it will be removed in the next major release.
 - **Authorization and verification:** Laravel URL signature checks and App Store V2 payload verification are
   separate checks. The former is configurable; the latter runs in the V2 handler's authorization step.
 - **Failures:** authorization, validation, parsing, and provider-operation exceptions can propagate to Laravel or

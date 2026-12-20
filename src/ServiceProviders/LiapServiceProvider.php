@@ -123,6 +123,7 @@ final class LiapServiceProvider extends ServiceProvider
      */
     private function registerEvents(): void
     {
+        /** @psalm-suppress DeprecatedClass Retained until the deprecated listener configuration is removed in the next major release. */
         $this->app->register(EventServiceProvider::class);
     }
 
