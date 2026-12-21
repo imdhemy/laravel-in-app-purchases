@@ -21,10 +21,11 @@ final class EventServiceProviderTest extends TestCase
 
         $this->assertSame($mapping, $provider->listens());
     }
+
     #[Test]
     public function it_registers_no_listeners_when_configuration_is_empty(): void
     {
-        config()->set('liap.eventListeners',[]);
+        config()->set('liap.eventListeners', []);
 
         $provider = new EventServiceProvider($this->app);
 
@@ -32,4 +33,4 @@ final class EventServiceProviderTest extends TestCase
 
         $this->assertEmpty($provider->listens());
     }
-}   
+}
