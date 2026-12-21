@@ -56,6 +56,16 @@ return [
      | @see https://imdhemy.com/laravel-iap-docs/docs/get-started/event-listeners
      |
     */
+    /*
+     |--------------------------------------------------------------------------
+     | Deprecated: Event Listeners
+     |--------------------------------------------------------------------------
+     |
+     | Registering listeners through this key is deprecated and will be removed
+     | in the next major release. Register your listeners with Laravel's native
+     | mechanisms instead: Event::listen() or event auto-discovery.
+     |
+     */
     'eventListeners' => [
         /*
          |--------------------------------------------------------------------------

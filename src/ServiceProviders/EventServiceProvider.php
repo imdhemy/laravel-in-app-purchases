@@ -12,6 +12,8 @@ use Override;
  * Registers application listeners configured through liap.eventListeners.
  *
  * @internal package infrastructure; not part of the public API
+ *
+ * @deprecated Register application listeners with Laravel's native mechanisms (Event::listen() or event auto-discovery) instead. Will be removed in the next major release.
  */
 final class EventServiceProvider extends BaseEventServiceProvider
 {
